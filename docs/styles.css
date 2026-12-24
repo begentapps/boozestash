@@ -1,0 +1,502 @@
+/* ---------- Colour tokens ---------- */
+/* Booze Stash: the app's own Theme colours (accent #7B1E3E, page #F6F3F1 / #141113). */
+:root {
+  --felt: #7b1e3e;
+  --felt-dark: #5a142c;
+  --cream: #fff6e9;
+  --bg: #ffffff;
+  --bg-sidebar: #ffffff;
+  --ink: #1d1719;
+  --text: #352c2f;
+  --muted: #665a5e;
+  --link: #7b1e3e;
+  --card: #f6f3f1;
+  --line: #dfd7d5;
+  --code-bg: #f3ecea;
+  --code-text: #5a142c;
+  --shadow: rgba(0, 0, 0, 0.18);
+  --theme-color: var(--felt);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141113;
+    --bg-sidebar: #1a1618;
+    --ink: #f1ecee;
+    --text: #dcd4d7;
+    --muted: #b3a7ab;
+    --link: #f09cb5;
+    --card: #221c1f;
+    --line: #40363b;
+    --code-bg: #2a2226;
+    --code-text: #f5b9ca;
+    --shadow: rgba(0, 0, 0, 0.55);
+    --theme-color: #f09cb5;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #141113;
+  --bg-sidebar: #1a1618;
+  --ink: #f1ecee;
+  --text: #dcd4d7;
+  --muted: #b3a7ab;
+  --link: #f09cb5;
+  --card: #221c1f;
+  --line: #40363b;
+  --code-bg: #2a2226;
+  --code-text: #f5b9ca;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --theme-color: #f09cb5;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+html,
+body {
+  background: var(--bg);
+}
+
+body {
+  font-family: "Source Sans 3", -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.markdown-section {
+  max-width: 860px;
+}
+
+.markdown-section,
+.markdown-section p,
+.markdown-section li,
+.markdown-section td {
+  color: var(--text);
+}
+
+.markdown-section h1,
+.markdown-section h2,
+.markdown-section h3,
+.markdown-section h4,
+.markdown-section strong,
+.cover h1 {
+  color: var(--ink);
+}
+
+.markdown-section h1,
+.markdown-section h2,
+.markdown-section h3,
+.cover h1 {
+  font-family: "Libre Baskerville", Georgia, serif;
+}
+
+/* docsify colours heading text through .anchor span (#34495e), dark on the dark theme. */
+.markdown-section .anchor span {
+  color: var(--ink);
+}
+
+.markdown-section h2 {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.3em;
+  margin-top: 2.2em;
+}
+
+.markdown-section a {
+  color: var(--link);
+}
+
+.markdown-section code {
+  background-color: var(--code-bg);
+  color: var(--code-text);
+}
+
+.markdown-section pre,
+.markdown-section pre > code {
+  background-color: var(--code-bg);
+}
+
+.markdown-section blockquote {
+  border-left-color: var(--felt);
+  color: var(--muted);
+}
+
+.markdown-section p.tip,
+.markdown-section p.warn {
+  background-color: var(--card);
+  color: var(--text);
+  border-left-color: var(--felt);
+}
+
+.markdown-section p.tip:before {
+  background-color: var(--felt);
+}
+
+.markdown-section p.tip code {
+  background-color: var(--code-bg);
+}
+
+/* Tables */
+.markdown-section table {
+  display: table;
+  width: 100%;
+}
+
+.markdown-section tr {
+  border-top-color: var(--line);
+}
+
+.markdown-section td,
+.markdown-section th {
+  border-color: var(--line);
+}
+
+.markdown-section th {
+  color: var(--ink);
+}
+
+.markdown-section tr:nth-child(2n) {
+  background-color: var(--card);
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background-color: var(--bg-sidebar);
+  border-right-color: var(--line);
+  color: var(--text);
+}
+
+.sidebar ul li a {
+  color: var(--muted);
+}
+
+.sidebar ul li.active > a {
+  color: var(--link);
+  border-right-color: var(--link);
+}
+
+.sidebar ul li a:hover {
+  color: var(--ink);
+}
+
+.sidebar .app-name-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Libre Baskerville", Georgia, serif;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.sidebar-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+}
+
+.sidebar-toggle {
+  background-color: var(--bg-sidebar);
+}
+
+.sidebar-toggle span {
+  background-color: var(--link);
+}
+
+body.close .sidebar-toggle {
+  background-color: transparent;
+}
+
+/* Search */
+.search {
+  border-bottom-color: var(--line);
+}
+
+.search .input-wrap {
+  background: transparent;
+}
+
+.search input {
+  background-color: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.search .clear-button svg circle {
+  fill: var(--muted);
+}
+
+.search .matching-post {
+  border-bottom-color: var(--line);
+}
+
+.search p,
+.search h2 {
+  color: var(--text);
+}
+
+.search p.empty {
+  color: var(--muted);
+}
+
+.search .search-keyword {
+  color: var(--link);
+}
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 40;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.06);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* ---------- Cover page ---------- */
+section.cover {
+  color: var(--cream);
+}
+
+/* .has-mask matches docsify's own rule (section.cover.has-mask .mask: white, 0.8), which otherwise wins. */
+section.cover.has-mask .mask {
+  background-color: #0d0b08;
+  opacity: 0.62;
+}
+
+section.cover .cover-main {
+  max-width: 640px;
+}
+
+section.cover h1 {
+  color: var(--cream);
+  font-size: 3rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+section.cover h1 a span {
+  color: var(--cream);
+}
+
+section.cover .cover-icon {
+  width: 120px;
+  height: 120px;
+  border-radius: 26px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+section.cover blockquote > p {
+  color: var(--cream);
+  font-size: 1.3rem;
+  font-family: "Libre Baskerville", Georgia, serif;
+}
+
+section.cover ul {
+  color: var(--cream);
+  opacity: 0.92;
+}
+
+section.cover p:last-child a {
+  border-color: var(--cream);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 0.6em 1.8rem;
+  font-weight: 600;
+}
+
+section.cover p:last-child a:last-child {
+  background-color: var(--felt);
+  border-color: var(--felt);
+  color: #fff;
+}
+
+/* Longer selectors so docsify's own button colours don't win: its pale dark-theme accent is hard to read here. */
+section.cover .cover-main > p:last-child a {
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+section.cover .cover-main > p:last-child a:last-child {
+  background-color: var(--felt);
+  border-color: var(--cream);
+  color: #fff;
+}
+
+section.cover p:last-child a:hover {
+  opacity: 0.85;
+}
+
+/* ---------- Feature cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 1.2em 0 1.6em;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.card strong {
+  display: block;
+  font-family: "Libre Baskerville", Georgia, serif;
+  margin-bottom: 6px;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.card span {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ---------- Screenshots ---------- */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+  margin: 1.2em 0;
+}
+
+.shots figure {
+  margin: 0;
+}
+
+/* Portrait phone screenshots: narrower columns so they aren't stretched. */
+.shots.phone {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.shots.phone figure {
+  max-width: 300px;
+}
+
+.shots img,
+.markdown-section img.wide {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px var(--shadow);
+  display: block;
+}
+
+.shots figcaption {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+.shots figcaption strong {
+  color: var(--ink);
+}
+
+/* ---------- Video ---------- */
+.video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 4px 16px var(--shadow);
+  margin: 1.2em 0 0;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.markdown-section p.video-caption {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 8px 0 1.4em;
+}
+
+/* Image zoom overlay */
+.medium-zoom-overlay {
+  background: var(--bg) !important;
+}
+
+/* ---------- Score hole chips ---------- */
+.holes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0.6em 0 1em;
+}
+
+.holes span {
+  background: var(--felt);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-weight: 600;
+}
+
+.holes span.big {
+  background: var(--felt-dark);
+}
+
+@media (max-width: 600px) {
+  section.cover h1 {
+    font-size: 2.2rem;
+  }
+  section.cover .cover-icon {
+    width: 88px;
+    height: 88px;
+  }
+  .shots {
+    grid-template-columns: 1fr;
+  }
+  .theme-toggle {
+    top: 10px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+}
